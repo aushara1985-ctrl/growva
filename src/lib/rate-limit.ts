@@ -4,7 +4,7 @@ const buckets = new Map<string, { count: number; resetAt: number }>()
 
 export function rateLimit(key: string, limit: number, windowMs: number, now = Date.now()) {
   if (buckets.size > 10000) {
-    for (const [k, v] of buckets) if (v.resetAt <= now) buckets.delete(k)
+    buckets.forEach((v, k) => { if (v.resetAt <= now) buckets.delete(k) })
   }
   const b = buckets.get(key)
   if (!b || b.resetAt <= now) {
