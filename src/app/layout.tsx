@@ -52,7 +52,7 @@ const JSON_LD = {
       '@id': `${SITE}/#organization`,
       name: 'Growva',
       url: SITE,
-      logo: `${SITE}/icon`,
+      logo: `${SITE}/icon.svg`,
       email: 'hello@growva.co',
       description: 'Decision infrastructure for solo founders.',
     },
